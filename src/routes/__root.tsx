@@ -1,10 +1,32 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { ComingSoon } from "../components/ComingSoon";
 import { Layout } from "../components/Layout";
+import { COMING_SOON } from "../config/site-launch";
 import appCss from "../styles.css?url";
+
+const PREVIEW_KEY = "mana-preview";
+
+function usePreviewBypass() {
+  const [preview, setPreview] = useState(false);
+  useEffect(() => {
+    if (!COMING_SOON) return;
+    const param = new URLSearchParams(window.location.search).get("preview");
+    try {
+      if (param === "1") window.localStorage.setItem(PREVIEW_KEY, "1");
+      if (param === "0") window.localStorage.removeItem(PREVIEW_KEY);
+      setPreview(window.localStorage.getItem(PREVIEW_KEY) === "1");
+    } catch {
+      setPreview(param === "1");
+    }
+  }, []);
+  return preview;
+}
 
 function RootComponent() {
   const loc = useLocation();
+  const preview = usePreviewBypass();
   const isAdmin =
     loc.pathname === "/admin" ||
     loc.pathname.startsWith("/admin/") ||
@@ -12,6 +34,7 @@ function RootComponent() {
     loc.pathname.startsWith("/dashboard/") ||
     loc.pathname === "/auth";
   if (isAdmin) return <Outlet />;
+  if (COMING_SOON && !preview) return <ComingSoon />;
   return <Layout />;
 }
 
