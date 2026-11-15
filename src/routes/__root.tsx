@@ -32,7 +32,8 @@ function RootComponent() {
     loc.pathname.startsWith("/admin/") ||
     loc.pathname === "/dashboard" ||
     loc.pathname.startsWith("/dashboard/") ||
-    loc.pathname === "/auth";
+    loc.pathname === "/auth" ||
+    loc.pathname === "/generator";
   if (isAdmin) return <Outlet />;
   if (COMING_SOON && !preview) return <ComingSoon />;
   return <Layout />;

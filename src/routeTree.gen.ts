@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VlogRouteImport } from './routes/vlog'
+import { Route as GeneratorRouteImport } from './routes/generator'
 import { Route as EspecialidadesRouteImport } from './routes/especialidades'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContatoRouteImport } from './routes/contato'
@@ -27,6 +28,11 @@ import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 const VlogRoute = VlogRouteImport.update({
   id: '/vlog',
   path: '/vlog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeneratorRoute = GeneratorRouteImport.update({
+  id: '/generator',
+  path: '/generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EspecialidadesRoute = EspecialidadesRouteImport.update({
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/especialidades': typeof EspecialidadesRoute
+  '/generator': typeof GeneratorRoute
   '/vlog': typeof VlogRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/especialidades': typeof EspecialidadesRoute
+  '/generator': typeof GeneratorRoute
   '/vlog': typeof VlogRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/especialidades': typeof EspecialidadesRoute
+  '/generator': typeof GeneratorRoute
   '/vlog': typeof VlogRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/dashboard'
     | '/especialidades'
+    | '/generator'
     | '/vlog'
     | '/admin/blog'
     | '/admin/usuarios'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/dashboard'
     | '/especialidades'
+    | '/generator'
     | '/vlog'
     | '/admin/blog'
     | '/admin/usuarios'
@@ -186,6 +197,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/dashboard'
     | '/especialidades'
+    | '/generator'
     | '/vlog'
     | '/admin/blog'
     | '/admin/usuarios'
@@ -203,6 +215,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   EspecialidadesRoute: typeof EspecialidadesRoute
+  GeneratorRoute: typeof GeneratorRoute
   VlogRoute: typeof VlogRoute
 }
 
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/vlog'
       fullPath: '/vlog'
       preLoaderRoute: typeof VlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generator': {
+      id: '/generator'
+      path: '/generator'
+      fullPath: '/generator'
+      preLoaderRoute: typeof GeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/especialidades': {
@@ -347,6 +367,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   DashboardRoute: DashboardRouteWithChildren,
   EspecialidadesRoute: EspecialidadesRoute,
+  GeneratorRoute: GeneratorRoute,
   VlogRoute: VlogRoute,
 }
 export const routeTree = rootRouteImport
