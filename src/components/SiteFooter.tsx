@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import symbol from "../assets/MANAHOUSE_Logo-A.svg";
 import wordmark from "../assets/MANAHOUSE_Wordmark-Hor-A-Rio.svg";
+import { ContactLine } from "./ContactLine";
 import { siteCopy, t } from "../data/content";
 import type { SiteLocale } from "../hooks/use-locale";
 
@@ -71,9 +72,8 @@ function FooterBody({
             ))}
           </ul>
           <ul>
-            <li>(11) 999 990 000</li>
             <li>
-              <a href="mailto:contato@manahouse.com">contato@manahouse.com</a>
+              <ContactLine />
             </li>
             <li>Ipanema, Rio de Janeiro</li>
           </ul>

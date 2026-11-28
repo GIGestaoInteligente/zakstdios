@@ -6,6 +6,7 @@ import symbol from "../assets/MANAHOUSE_Logo-A.svg";
 import wordmark from "../assets/mana-house-wordmark.png";
 import { siteCopy, t } from "../data/content";
 import { setSiteLocale, useLocale } from "../hooks/use-locale";
+import { ContactLine } from "./ContactLine";
 import { SiteFooter } from "./SiteFooter";
 import { resetHomeHeroIntro } from "./home/home-hero-intro";
 
@@ -26,6 +27,7 @@ export function Layout() {
   const locale = useLocale();
   const logoAlt = "Mana House AMO logo Ipanema Rio de Janeiro";
   const isHome = loc.pathname === "/";
+  const isMenu = loc.pathname === "/especialidades";
   // Mesma regra da home: topo “completo”; ao rolar → menu compacto (glass + logo full)
   const compact = scrolled;
 
@@ -57,7 +59,7 @@ export function Layout() {
     }`;
 
   // Topo home = branco (foto); topo internas = escuro (fundo cream); compacto = sempre branco
-  const onLightTop = !isHome && !compact;
+  const onLightTop = !isHome && !isMenu && !compact;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -66,7 +68,7 @@ export function Layout() {
           "site-header left-0 right-0 top-0 z-50 fixed",
           isHome ? "site-header--home-intro" : "",
           compact ? "site-header--scrolled site-header--home-scrolled text-white" : "",
-          !compact && isHome ? "text-white" : "",
+          !compact && (isHome || isMenu) ? "text-white" : "",
           onLightTop ? "text-[#171717]" : "",
         ]
           .filter(Boolean)
@@ -115,7 +117,7 @@ export function Layout() {
                 alt=""
                 aria-hidden
                 className={`site-header-symbol object-contain ${
-                  !compact && isHome ? "site-header-symbol--on-dark" : ""
+                  !compact && (isHome || isMenu) ? "site-header-symbol--on-dark" : ""
                 } ${onLightTop ? "site-header-symbol--on-light" : ""}`}
               />
             </span>
@@ -138,10 +140,12 @@ export function Layout() {
           </Link>
 
           <div
-            className={`site-header-actions ml-auto hidden items-center gap-4 md:flex ${
+            className={`site-header-actions ml-auto hidden md:flex ${
               compact ? "is-compact" : ""
             }`}
           >
+            <ContactLine className="site-header-contact whitespace-nowrap text-[10px] tracking-[0.02em]" />
+            <div className="flex items-center gap-4">
             <Link
               to="/admin"
               className="flex items-center gap-1.5 text-[8px] uppercase tracking-[0.05em] transition-opacity hover:opacity-55"
@@ -159,6 +163,7 @@ export function Layout() {
             >
               {locale === "pt" ? "EN" : "PT"}
             </button>
+            </div>
           </div>
 
           <button
@@ -175,7 +180,7 @@ export function Layout() {
         {open && (
           <nav
             className={`flex flex-col gap-5 border-t px-5 py-7 md:hidden ${
-              compact || isHome
+              compact || isHome || isMenu
                 ? "border-white/15 bg-black/85 text-white"
                 : "border-black/15 bg-[#f2eadf] text-[#171717]"
             }`}
@@ -185,6 +190,7 @@ export function Layout() {
                 {t(n.label, locale)}
               </Link>
             ))}
+            <ContactLine className="mt-2 text-sm" />
             <Link to="/admin" onClick={() => setOpen(false)} className="mt-3 text-sm opacity-65">
               {t(siteCopy.account, locale)}
             </Link>
@@ -199,7 +205,7 @@ export function Layout() {
         )}
       </header>
 
-      <main className={`relative flex-1 ${isHome ? "" : "bg-[#f2eadf] pt-[7.25rem]"}`}>
+      <main className={`relative flex-1 ${isHome || isMenu ? "" : "bg-[#f2eadf] pt-[7.25rem]"}`}>
         <Outlet />
       </main>
 

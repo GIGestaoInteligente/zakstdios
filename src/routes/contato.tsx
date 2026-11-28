@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { HOUSE_EMAIL, HOUSE_PHONE_DISPLAY, HOUSE_PHONE_TEL } from "../components/ContactLine";
 import { siteCopy, t } from "../data/content";
 import { useLocale } from "../hooks/use-locale";
 
@@ -27,8 +28,14 @@ function Page() {
             : "Talk to Mana House to become a member, book a single session or learn more about the house services."}
         </p>
         <ul className="space-y-5 text-sm">
-          <li className="flex items-center gap-3"><Mail size={18} className="text-primary" /> contato@manahouse.com</li>
-          <li className="flex items-center gap-3"><Phone size={18} className="text-primary" /> (11) 99999-0000</li>
+          <li className="flex items-center gap-3">
+            <Mail size={18} className="text-primary" />
+            <a href={`mailto:${HOUSE_EMAIL}`} className="hover:opacity-70">{HOUSE_EMAIL}</a>
+          </li>
+          <li className="flex items-center gap-3">
+            <Phone size={18} className="text-primary" />
+            <a href={`tel:${HOUSE_PHONE_TEL}`} className="hover:opacity-70">{HOUSE_PHONE_DISPLAY}</a>
+          </li>
           <li className="flex items-center gap-3"><MapPin size={18} className="text-primary" /> Ipanema, Rio de Janeiro</li>
         </ul>
       </div>

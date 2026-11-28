@@ -7,4 +7,4 @@
  * Para ver o site real enquanto está ligado: abra qualquer URL com ?preview=1
  * (fica salvo no navegador; ?preview=0 desfaz).
  */
-export const COMING_SOON = true;
+export const COMING_SOON = false;
