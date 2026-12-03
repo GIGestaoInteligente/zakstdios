@@ -133,7 +133,7 @@ export function HomeHero({ locale }: { locale: SiteLocale }) {
           </div>
         </div>
 
-        <div className="hero-about-corner">
+        <div id="sobre" className="hero-about-corner scroll-mt-28">
           <p>
             {siteCopy.about.bodyLines[locale].map((line, i) => (
               <span key={`about-1-${i}`}>

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { HOUSE_EMAIL, HOUSE_PHONE_DISPLAY, HOUSE_PHONE_TEL } from "../components/ContactLine";
+import { HOUSE_ADDRESS, HOUSE_EMAIL, HOUSE_PHONE_DISPLAY, HOUSE_PHONE_TEL, mapsUrl } from "../components/ContactLine";
 import { siteCopy, t } from "../data/content";
 import { useLocale } from "../hooks/use-locale";
 
@@ -36,8 +36,19 @@ function Page() {
             <Phone size={18} className="text-primary" />
             <a href={`tel:${HOUSE_PHONE_TEL}`} className="hover:opacity-70">{HOUSE_PHONE_DISPLAY}</a>
           </li>
-          <li className="flex items-center gap-3"><MapPin size={18} className="text-primary" /> Ipanema, Rio de Janeiro</li>
+          <li className="flex items-start gap-3">
+            <MapPin size={18} className="mt-0.5 shrink-0 text-primary" />
+            <span>{HOUSE_ADDRESS}</span>
+          </li>
         </ul>
+        <a
+          href={mapsUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex rounded-full border border-current px-5 py-2.5 text-sm transition hover:bg-foreground hover:text-background"
+        >
+          {locale === "pt" ? "Como chegar" : "Get Directions"}
+        </a>
       </div>
       <form className="rounded-2xl bg-card border border-border/50 p-8 space-y-4" onSubmit={(e) => e.preventDefault()}>
         <div>

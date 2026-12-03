@@ -47,6 +47,21 @@ export function Layout() {
   }, [isHome]);
 
   useEffect(() => {
+    const titles: Record<string, { pt: string; en: string }> = {
+      "/": {
+        pt: "Mana House · Recovery & Social Home Club em Ipanema, Rio de Janeiro",
+        en: "Mana House · Recovery & Social Home Club in Ipanema, Rio de Janeiro",
+      },
+      "/especialidades": { pt: "Serviços · Mana House", en: "Our Services · Mana House" },
+      "/blog": { pt: "Conteúdo · Mana House", en: "Journal · Mana House" },
+      "/vlog": { pt: "Vídeos · Mana House", en: "Videos · Mana House" },
+      "/contato": { pt: "Contato · Mana House", en: "Contact · Mana House" },
+    };
+    const entry = titles[loc.pathname];
+    if (entry) document.title = entry[locale];
+  }, [loc.pathname, locale]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -148,6 +163,7 @@ export function Layout() {
             <div className="flex items-center gap-4">
             <Link
               to="/admin"
+              title={locale === "pt" ? "Acesso exclusivo da equipe" : "Staff only"}
               className="flex items-center gap-1.5 text-[8px] uppercase tracking-[0.05em] transition-opacity hover:opacity-55"
             >
               <span aria-hidden>•</span>
@@ -191,7 +207,12 @@ export function Layout() {
               </Link>
             ))}
             <ContactLine className="mt-2 text-sm" />
-            <Link to="/admin" onClick={() => setOpen(false)} className="mt-3 text-sm opacity-65">
+            <Link
+              to="/admin"
+              title={locale === "pt" ? "Acesso exclusivo da equipe" : "Staff only"}
+              onClick={() => setOpen(false)}
+              className="mt-3 text-sm opacity-65"
+            >
               {t(siteCopy.account, locale)}
             </Link>
             <button

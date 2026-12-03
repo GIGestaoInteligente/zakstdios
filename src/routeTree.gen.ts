@@ -21,6 +21,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardVlogRouteImport } from './routes/dashboard.vlog'
 import { Route as DashboardUsuariosRouteImport } from './routes/dashboard.usuarios'
 import { Route as DashboardBlogRouteImport } from './routes/dashboard.blog'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminVlogRouteImport } from './routes/admin.vlog'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
@@ -85,6 +86,11 @@ const DashboardBlogRoute = DashboardBlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => DashboardRoute,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
 const AdminVlogRoute = AdminVlogRouteImport.update({
   id: '/vlog',
   path: '/vlog',
@@ -105,7 +111,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/especialidades': typeof EspecialidadesRoute
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/vlog': typeof AdminVlogRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/dashboard/blog': typeof DashboardBlogRoute
   '/dashboard/usuarios': typeof DashboardUsuariosRoute
   '/dashboard/vlog': typeof DashboardVlogRoute
@@ -122,7 +129,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/especialidades': typeof EspecialidadesRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/vlog': typeof AdminVlogRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/dashboard/blog': typeof DashboardBlogRoute
   '/dashboard/usuarios': typeof DashboardUsuariosRoute
   '/dashboard/vlog': typeof DashboardVlogRoute
@@ -140,7 +148,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/especialidades': typeof EspecialidadesRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/vlog': typeof AdminVlogRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/dashboard/blog': typeof DashboardBlogRoute
   '/dashboard/usuarios': typeof DashboardUsuariosRoute
   '/dashboard/vlog': typeof DashboardVlogRoute
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/usuarios'
     | '/admin/vlog'
+    | '/blog/$slug'
     | '/dashboard/blog'
     | '/dashboard/usuarios'
     | '/dashboard/vlog'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/usuarios'
     | '/admin/vlog'
+    | '/blog/$slug'
     | '/dashboard/blog'
     | '/dashboard/usuarios'
     | '/dashboard/vlog'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/usuarios'
     | '/admin/vlog'
+    | '/blog/$slug'
     | '/dashboard/blog'
     | '/dashboard/usuarios'
     | '/dashboard/vlog'
@@ -211,7 +223,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
-  BlogRoute: typeof BlogRoute
+  BlogRoute: typeof BlogRouteWithChildren
   ContatoRoute: typeof ContatoRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   EspecialidadesRoute: typeof EspecialidadesRoute
@@ -305,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardBlogRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/admin/vlog': {
       id: '/admin/vlog'
       path: '/vlog'
@@ -343,6 +362,16 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 interface DashboardRouteChildren {
   DashboardBlogRoute: typeof DashboardBlogRoute
   DashboardUsuariosRoute: typeof DashboardUsuariosRoute
@@ -363,7 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
-  BlogRoute: BlogRoute,
+  BlogRoute: BlogRouteWithChildren,
   ContatoRoute: ContatoRoute,
   DashboardRoute: DashboardRouteWithChildren,
   EspecialidadesRoute: EspecialidadesRoute,

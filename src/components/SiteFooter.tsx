@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import symbol from "../assets/MANAHOUSE_Logo-A.svg";
 import wordmark from "../assets/MANAHOUSE_Wordmark-Hor-A-Rio.svg";
-import { ContactLine } from "./ContactLine";
+import { HOUSE_EMAIL, HOUSE_PHONE_TEL, mapsUrl } from "./ContactLine";
 import { siteCopy, t } from "../data/content";
 import type { SiteLocale } from "../hooks/use-locale";
 
@@ -15,21 +16,10 @@ const nav = [
   { to: "/contato" as const, label: siteCopy.nav.contato },
 ];
 
-/** Horários — dia | hora (ref. layout) */
-const hoursLines = [
-  {
-    day: { pt: "Seg-Sex", en: "Mon-Fri" },
-    time: { pt: "8h—21h", en: "8am—9pm" },
-  },
-  {
-    day: { pt: "Sábado", en: "Saturday" },
-    time: { pt: "9h—18h", en: "9am—6pm" },
-  },
-  {
-    day: { pt: "Domingo", en: "Sunday" },
-    time: { pt: "fechado", en: "Closed" },
-  },
-] as const;
+const serviceHours = {
+  pt: "Seg–Sex · 7h às 21h",
+  en: "Mon–Fri · 7am to 9pm",
+};
 
 function FooterBody({
   locale,
@@ -71,19 +61,29 @@ function FooterBody({
               </li>
             ))}
           </ul>
-          <ul>
+          <ul className="site-footer-facts">
             <li>
-              <ContactLine />
+              <MapPin size={16} strokeWidth={1.5} aria-hidden />
+              <a href={mapsUrl()}>
+                Rua Barão da Torre, 334A
+                <br />
+                Ipanema · Rio de Janeiro, RJ
+              </a>
             </li>
-            <li>Ipanema, Rio de Janeiro</li>
+            <li>
+              <Mail size={16} strokeWidth={1.5} aria-hidden />
+              <a href={`mailto:${HOUSE_EMAIL}`}>{HOUSE_EMAIL}</a>
+            </li>
+            <li>
+              <Phone size={16} strokeWidth={1.5} aria-hidden />
+              <a href={`tel:${HOUSE_PHONE_TEL}`}>+55 (21) 99523-2255</a>
+            </li>
           </ul>
           <ul className="site-footer-hours">
-            {hoursLines.map((line) => (
-              <li key={line.day.en}>
-                <span>{t(line.day, locale)}</span>
-                <span>{t(line.time, locale)}</span>
-              </li>
-            ))}
+            <li>
+              <Clock size={16} strokeWidth={1.5} aria-hidden />
+              <span>{serviceHours[locale]}</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -95,19 +95,19 @@ function FooterBody({
           <p className="site-footer-tagline">
             {locale === "pt" ? (
               <>
-                Recover,
+                Recovery,
                 <br />
                 Ritual,
                 <br />
-                Belonging.
+                Belonging
               </>
             ) : (
               <>
-                Recover,
+                Recovery,
                 <br />
                 Ritual,
                 <br />
-                Belonging.
+                Belonging
               </>
             )}
           </p>

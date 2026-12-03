@@ -4,7 +4,7 @@ import { MenuDaCasa } from "../components/menu/MenuDaCasa";
 export const Route = createFileRoute("/especialidades")({
   head: () => ({
     meta: [
-      { title: "Menu da Casa · Mana House" },
+      { title: "Serviços · Mana House" },
       {
         name: "description",
         content:

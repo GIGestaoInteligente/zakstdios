@@ -1629,11 +1629,21 @@
     text-decoration: underline;
   }
 
+  .site-footer-facts li,
   .site-footer-hours li {
     display: flex;
-    justify-content: flex-start;
-    gap: 0.65rem 1rem;
-    white-space: nowrap;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .site-footer-facts svg,
+  .site-footer-hours svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .site-footer-facts li + li {
+    margin-top: 0.7rem;
   }
 
   .site-footer-bottom {

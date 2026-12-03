@@ -4,6 +4,7 @@ import essentialElement from "../../assets/mana-house-elemento-essencial.png";
 import immersionElement from "../../assets/mana-house-elemento-imersao.png";
 import ritualElement from "../../assets/mana-house-elemento-ritual.png";
 import { membershipTiers, t } from "../../data/content";
+import { formatBrl } from "../../data/money";
 import type { SiteLocale } from "../../hooks/use-locale";
 
 const tierElements = {
@@ -60,7 +61,9 @@ export function HomeMembership({ locale }: { locale: SiteLocale }) {
             <p className="membership-body mt-6 max-w-sm text-base leading-snug">
               {t(tier.body, locale)}
             </p>
-            <p className="membership-price mt-16 text-lg">{t(tier.price, locale)}</p>
+            <p className="membership-price mt-16 text-lg">
+              {formatBrl(tier.amount, locale)}/{locale === "pt" ? "mês" : "month"}
+            </p>
             <Link
               to="/contato"
               className="membership-cta mt-3 flex w-full max-w-sm items-center justify-center rounded-full bg-[#171717] px-6 py-3 text-xs text-[#f2eadf] transition hover:bg-black/80"

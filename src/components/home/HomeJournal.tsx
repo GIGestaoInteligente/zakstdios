@@ -8,6 +8,7 @@ import type { SiteLocale } from "../../hooks/use-locale";
 import { Reveal } from "./Reveal";
 
 type JournalPost = {
+  slug: string;
   image: string;
   title: { pt: string; en: string };
   excerpt: { pt: string; en: string };
@@ -34,7 +35,7 @@ export function HomeJournal({ locale, posts }: { locale: SiteLocale; posts: Jour
     <section className="bg-[#171717] pb-10 pt-20 text-[#f2eadf] md:pb-12 md:pt-24">
       <div className="pl-[1.15rem] pr-[1.15rem] md:pl-8 md:pr-8">
         <Reveal>
-          <h2 className="journal-label text-2xl">Journal</h2>
+          <h2 className="journal-label text-2xl">{locale === "pt" ? "Conteúdo" : "Journal"}</h2>
           <p className="journal-lede mt-2 text-sm text-white/70">
             {locale === "pt" ? "Notas sobre recuperação e ritmo." : "Notes on recovery and rhythm."}
           </p>
@@ -59,7 +60,7 @@ export function HomeJournal({ locale, posts }: { locale: SiteLocale; posts: Jour
               className="basis-[78%] pl-0 pr-3 sm:basis-[48%] sm:pr-4 md:basis-[34%] md:pr-4 lg:basis-[26%] lg:pr-4 xl:basis-[23.5%]"
             >
               {/* Bloco = largura do quadrado · título é o elemento mais forte */}
-              <article className="group flex w-full min-w-0 flex-col">
+              <Link to="/blog/$slug" params={{ slug: post.slug }} className="group flex w-full min-w-0 flex-col text-inherit no-underline">
                 <div className="journal-image aspect-square w-full overflow-hidden">
                   <img
                     src={post.image}
@@ -79,7 +80,7 @@ export function HomeJournal({ locale, posts }: { locale: SiteLocale; posts: Jour
                     {t(post.excerpt, locale)}
                   </p>
                 </div>
-              </article>
+              </Link>
             </CarouselItem>
           ))}
         </CarouselContent>

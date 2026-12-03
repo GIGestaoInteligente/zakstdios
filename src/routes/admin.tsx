@@ -21,7 +21,7 @@ import {
 import { LayoutDashboard, FileText, Video, LogOut, Settings, Users } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin · Maná House" }] }),
+  head: () => ({ meta: [{ title: "Admin · Mana House" }] }),
   component: AdminLayout,
 });
 
@@ -120,7 +120,7 @@ function AdminSidebar({ email, onLogout }: { email: string; onLogout: () => void
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b">
         <div className="flex items-center gap-2 px-2 py-2">
-          <img src={logo} alt="Maná House" className="h-9 w-9 shrink-0 rounded-full border border-primary/20 object-cover" />
+          <img src={logo} alt="Mana House" className="h-9 w-9 shrink-0 rounded-full border border-primary/20 object-cover" />
           <div className="group-data-[collapsible=icon]:hidden">
             <p className="font-serif text-sm tracking-[0.12em] leading-none">MANÁ HOUSE</p>
             <p className="text-[10px] text-muted-foreground mt-1">Admin</p>

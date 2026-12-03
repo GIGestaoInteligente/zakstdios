@@ -10,7 +10,7 @@ export const siteCopy = {
     vlog: { pt: "Vídeos", en: "Videos" },
     contato: { pt: "Contato", en: "Contact" },
   },
-  account: { pt: "Minha conta", en: "My account" },
+  account: { pt: "Acesso da equipe", en: "Staff access" },
   appointment: { pt: "Agendamento", en: "Booking" },
   footerNavigation: { pt: "Navegação", en: "Navigation" },
   footerContact: { pt: "Contato", en: "Contact" },
@@ -20,7 +20,7 @@ export const siteCopy = {
     en: "Recovery & social home club in Ipanema, Rio de Janeiro.",
   },
   footerClose: { pt: "A Casa te espera.", en: "The House is waiting for you." },
-  weekdayHours: { pt: "Seg - Sex · 8h às 21h", en: "Mon - Fri · 8am to 9pm" },
+  weekdayHours: { pt: "Seg - Sex · 7h às 21h", en: "Mon - Fri · 7am to 9pm" },
   saturdayHours: { pt: "Sábado · 9h às 18h", en: "Saturday · 9am to 6pm" },
   sundayHours: { pt: "Domingo · fechado", en: "Sunday · closed" },
   copyright: {
@@ -124,39 +124,59 @@ export const siteCopy = {
 export const membershipTiers = [
   {
     id: "essential" as const,
-    name: { pt: "Essencial", en: "Essential" },
-    headline: { pt: "Para começar no seu ritmo.", en: "For those ready to begin." },
+    amount: 590,
+    tone: "light" as const,
+    index: "01",
+    kicker: { pt: "Leve", en: "Light" },
+    name: { pt: "Brisa", en: "Brisa" },
+    headline: { pt: "Uma pausa que refresca.", en: "A pause that refreshes." },
     body: {
-      pt: "Para experimentar. Acesso aos serviços térmicos: sauna e terapia de contraste.",
-      en: "For those ready to begin. Access to thermal experiences: sauna and contrast therapy.",
+      pt: "1 hora de bem-estar por dia de funcionamento. 4 créditos de Yoga / mês. 1 Recovery Hour para convidado / mês.",
+      en: "1 hour of wellness per open day. 4 Yoga credits / month. 1 guest Recovery Hour / month.",
     },
-    price: { pt: "R$ 590 / mês", en: "R$ 590 / month" },
+    items: [
+      { pt: "1 hora de bem-estar por dia de funcionamento", en: "1 hour of wellness per open day" },
+      { pt: "4 créditos de Yoga / mês", en: "4 Yoga credits / month" },
+      { pt: "1 Recovery Hour para convidado / mês", en: "1 guest Recovery Hour / month" },
+    ],
   },
   {
     id: "ritual" as const,
-    name: { pt: "Ritual", en: "Ritual" },
-    headline: {
-      pt: "Para quem faz da recuperação um ritual.",
-      en: "For those who make recovery a ritual.",
-    },
+    amount: 990,
+    tone: "terra" as const,
+    index: "02",
+    kicker: { pt: "Ritmo", en: "Rhythm" },
+    name: { pt: "Maré", en: "Maré" },
+    headline: { pt: "O seu ritmo, toda semana.", en: "Your rhythm, every week." },
     body: {
-      pt: "Para quem incorpora. Acesso completo aos serviços térmicos, hot yoga e prioridade em agendamentos.",
-      en: "For those who make it part of life. Full access to thermal experiences, hot yoga and booking priority.",
+      pt: "1 hora de bem-estar por dia de funcionamento. 8 créditos de Yoga / mês. 2 Recovery Hours para convidados / mês.",
+      en: "1 hour of wellness per open day. 8 Yoga credits / month. 2 guest Recovery Hours / month.",
     },
-    price: { pt: "R$ 850 / mês", en: "R$ 850 / month" },
+    items: [
+      { pt: "1 hora de bem-estar por dia de funcionamento", en: "1 hour of wellness per open day" },
+      { pt: "8 créditos de Yoga / mês", en: "8 Yoga credits / month" },
+      { pt: "2 Recovery Hours para convidados / mês", en: "2 guest Recovery Hours / month" },
+    ],
   },
   {
     id: "immersion" as const,
-    name: { pt: "Imersão", en: "Immersion" },
-    headline: {
-      pt: "Para quem faz disso parte da vida.",
-      en: "For those who make it part of life.",
-    },
+    amount: 1490,
+    tone: "ink" as const,
+    index: "03",
+    kicker: { pt: "Profundo", en: "Deep" },
+    name: { pt: "Oceano", en: "Oceano" },
+    headline: { pt: "Mergulhe por inteiro.", en: "Go all the way in." },
+    badge: { pt: "A casa inteira", en: "The whole house" },
     body: {
-      pt: "Para quem vai fundo. Acesso total, incluindo massagens e créditos mensais para serviços avulsos.",
-      en: "For those who go deeper. Full access, including massages and monthly credits for single experiences.",
+      pt: "1 hora de bem-estar por dia de funcionamento. 12 créditos de Yoga / mês. 4 Recovery Hours para convidados / mês. 1 massagem / mês, 50 min exceto thai.",
+      en: "1 hour of wellness per open day. 12 Yoga credits / month. 4 guest Recovery Hours / month. 1 massage / month, 50 min except Thai.",
     },
-    price: { pt: "R$ 1.100 / mês", en: "R$ 1,100 / month" },
+    items: [
+      { pt: "1 hora de bem-estar por dia de funcionamento", en: "1 hour of wellness per open day" },
+      { pt: "12 créditos de Yoga / mês", en: "12 Yoga credits / month" },
+      { pt: "4 Recovery Hours para convidados / mês", en: "4 guest Recovery Hours / month" },
+      { pt: "1 massagem / mês, 50 min exceto thai", en: "1 massage / month, 50 min except Thai" },
+    ],
   },
 ];
 
@@ -396,45 +416,87 @@ export const homePillars = [
 export const posts = [
   {
     slug: "contraste-recuperacao",
-    title: "Por que a terapia de contraste acelera a recuperação",
-    excerpt:
-      "Entenda como calor e frio estimulam circulação, clareza mental e recuperação muscular.",
+    title: {
+      pt: "Por que a terapia de contraste acelera a recuperação",
+      en: "Why contrast therapy accelerates recovery",
+    },
+    excerpt: {
+      pt: "Entenda como calor e frio estimulam circulação, clareza mental e recuperação muscular.",
+      en: "How heat and cold support circulation, mental clarity and muscle recovery.",
+    },
     date: "28 Mar 2026",
     read: "6 min",
   },
   {
     slug: "massagem-premiada",
-    title: "Massagem terapêutica: técnica, escuta e resultado",
-    excerpt: "O que muda quando a sessão é uma abordagem clínica, não um protocolo.",
+    title: {
+      pt: "Massagem terapêutica: técnica, escuta e resultado",
+      en: "Therapeutic massage: technique, listening and results",
+    },
+    excerpt: {
+      pt: "O que muda quando a sessão é uma abordagem clínica, não um protocolo.",
+      en: "What changes when a session is a clinical approach, not a protocol.",
+    },
     date: "12 Abr 2026",
     read: "5 min",
   },
   {
     slug: "hot-yoga-infravermelho",
-    title: "Hot yoga infravermelho: mobilidade, suor e presença",
-    excerpt: "Como o calor profundo amplia os efeitos da prática.",
+    title: {
+      pt: "Hot yoga infravermelho: mobilidade, suor e presença",
+      en: "Infrared hot yoga: mobility, sweat and presence",
+    },
+    excerpt: {
+      pt: "Como o calor profundo amplia os efeitos da prática.",
+      en: "How deep heat amplifies the effects of the practice.",
+    },
     date: "03 Mai 2026",
     read: "4 min",
+  },
+  {
+    slug: "ritual-da-sauna",
+    title: {
+      pt: "O ritual da sauna para corpo e mente",
+      en: "The sauna ritual for body and mind",
+    },
+    excerpt: {
+      pt: "Calor, pausa e presença como parte de uma recuperação completa.",
+      en: "Heat, pause and presence as part of complete recovery.",
+    },
+    date: "18 Mai 2026",
+    read: "5 min",
   },
 ];
 
 export const vlogs = [
   {
     slug: "tour-espaco",
-    title: "Tour pelo espaço Mana House",
-    desc: "Conheça o ambiente onde acontecem nossos atendimentos.",
+    title: { pt: "Tour pelo espaço Mana House", en: "A tour of the Mana House space" },
+    desc: {
+      pt: "Conheça o ambiente onde acontecem nossos atendimentos.",
+      en: "See the space where the sessions happen.",
+    },
     duration: "2:14",
   },
   {
     slug: "contraste",
-    title: "Como funciona uma sessão de contraste",
-    desc: "Acompanhe o circuito de sauna infravermelha e banho de gelo.",
+    title: {
+      pt: "Como funciona uma sessão de contraste",
+      en: "How a contrast session works",
+    },
+    desc: {
+      pt: "Acompanhe o circuito de sauna infravermelha e banho de gelo.",
+      en: "Follow the infrared sauna and cold plunge circuit.",
+    },
     duration: "5:48",
   },
   {
     slug: "hot-yoga",
-    title: "Hot yoga infravermelho",
-    desc: "Movimento com calor profundo e presença.",
+    title: { pt: "Hot yoga infravermelho", en: "Infrared hot yoga" },
+    desc: {
+      pt: "Movimento com calor profundo e presença.",
+      en: "Movement with deep heat and presence.",
+    },
     duration: "10:02",
   },
 ];

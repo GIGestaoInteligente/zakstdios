@@ -7,6 +7,7 @@ import massageHands from "../assets/mana-house-massagem-maos.webp";
 import saunaLight from "../assets/mana-house-sauna-luz-natural.webp";
 import saunaPortrait from "../assets/mana-house-sauna-retrato.webp";
 import saunaRelax from "../assets/mana-house-sauna-relaxamento.webp";
+import yogaFloor from "../assets/menu/yoga.jpg";
 import { HomeCloser } from "../components/home/HomeCloser";
 import { HomeHero } from "../components/home/HomeHero";
 import { HomeJournal } from "../components/home/HomeJournal";
@@ -25,11 +26,12 @@ const experiences = [
     },
   },
   {
-    label: { pt: "Sauna", en: "Sauna" },
-    image: saunaRelax,
+    label: { pt: "Yoga", en: "Yoga" },
+    image: yogaFloor,
+    position: "68% 42%",
     desc: {
-      pt: "Calor profundo para desacelerar e recuperar.",
-      en: "Deep heat to slow down and recover.",
+      pt: "Movimento, força e respiração,\ncom hora marcada.",
+      en: "Movement, strength and breath,\nat a set time.",
     },
   },
   {
@@ -91,6 +93,7 @@ function previewSlotFor(index: number): PreviewSlot {
 
 const journal = [
   {
+    slug: "contraste-recuperacao",
     image: saunaPortrait,
     title: {
       pt: "Por que a terapia de contraste acelera a recuperação",
@@ -104,6 +107,7 @@ const journal = [
     read: "6 min",
   },
   {
+    slug: "massagem-premiada",
     image: massage,
     title: {
       pt: "Massagem terapêutica: técnica, escuta e resultado",
@@ -117,6 +121,7 @@ const journal = [
     read: "5 min",
   },
   {
+    slug: "hot-yoga-infravermelho",
     image: hotYoga,
     title: {
       pt: "Hot yoga infravermelho: mobilidade, suor e presença",
@@ -130,6 +135,7 @@ const journal = [
     read: "4 min",
   },
   {
+    slug: "ritual-da-sauna",
     image: saunaRelax,
     title: { pt: "O ritual da sauna para corpo e mente", en: "The sauna ritual for body and mind" },
     excerpt: {
@@ -205,6 +211,7 @@ function Index() {
                   src={activeItem.image}
                   alt={t(activeItem.label, locale)}
                   className="experience-image absolute inset-0 h-full w-full object-cover"
+                  style={"position" in activeItem ? { objectPosition: activeItem.position } : undefined}
                   loading="lazy"
                 />
               </div>

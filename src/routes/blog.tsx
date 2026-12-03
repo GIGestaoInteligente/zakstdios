@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { posts as fallback, siteCopy, t } from "../data/content";
@@ -17,6 +17,13 @@ export const Route = createFileRoute("/blog")({
 type DbPost = { id: string; slug: string; title: string; excerpt: string | null; published_at: string | null; read_minutes: number | null };
 
 function Page() {
+  const loc = useLocation();
+  if (loc.pathname !== "/blog") return <Outlet />;
+
+  return <BlogIndex />;
+}
+
+function BlogIndex() {
   const [items, setItems] = useState<{ slug: string; title: string; excerpt: string; date: string; read: string }[]>([]);
   const [loaded, setLoaded] = useState(false);
   const locale = useLocale();
@@ -38,7 +45,13 @@ function Page() {
             read: `${p.read_minutes ?? 5} min`,
           })));
         } else {
-          setItems(fallback);
+          setItems(fallback.map((p) => ({
+            slug: p.slug,
+            title: t(p.title, locale),
+            excerpt: t(p.excerpt, locale),
+            date: p.date,
+            read: p.read,
+          })));
         }
         setLoaded(true);
       });
@@ -58,10 +71,12 @@ function Page() {
       ) : (
         <div className="divide-y divide-border/60">
           {items.map((p) => (
-            <article key={p.slug} className="py-8 group cursor-pointer">
-              <p className="text-xs text-muted-foreground mb-2">{p.date} {p.date && "·"} {p.read} {locale === "pt" ? "de leitura" : "read"}</p>
-              <h2 className="text-2xl md:text-3xl mb-3 group-hover:text-primary transition">{p.title}</h2>
-              <p className="text-muted-foreground">{p.excerpt}</p>
+            <article key={p.slug} className="py-8 group">
+              <Link to="/blog/$slug" params={{ slug: p.slug }} className="block text-inherit no-underline">
+                <p className="text-xs text-muted-foreground mb-2">{p.date} {p.date && "·"} {p.read} {locale === "pt" ? "de leitura" : "read"}</p>
+                <h2 className="text-2xl md:text-3xl mb-3 group-hover:text-primary transition">{p.title}</h2>
+                <p className="text-muted-foreground">{p.excerpt}</p>
+              </Link>
             </article>
           ))}
         </div>

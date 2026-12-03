@@ -20,12 +20,22 @@ type DbVlog = { id: string; slug: string; title: string; description: string | n
 function getEmbed(url: string): string | null {
   try {
     const u = new URL(url);
-    if (u.hostname.includes("youtube.com")) {
-      const v = u.searchParams.get("v");
-      return v ? `https://www.youtube.com/embed/${v}` : null;
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "youtu.be") {
+      const id = u.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://www.youtube.com/embed/${id}` : null;
     }
-    if (u.hostname === "youtu.be") return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
-    if (u.hostname.includes("vimeo.com")) return `https://player.vimeo.com/video/${u.pathname.replace("/", "")}`;
+    if (host.includes("youtube.com") || host === "youtube-nocookie.com") {
+      const fromQuery = u.searchParams.get("v");
+      const parts = u.pathname.split("/").filter(Boolean);
+      const fromPath = parts[0] === "embed" || parts[0] === "shorts" ? parts[1] : null;
+      const id = fromQuery || fromPath;
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+    if (host.includes("vimeo.com")) {
+      const id = u.pathname.split("/").filter(Boolean).pop();
+      return id ? `https://player.vimeo.com/video/${id}` : null;
+    }
     return null;
   } catch {
     return null;
@@ -35,6 +45,8 @@ function getEmbed(url: string): string | null {
 function Page() {
   const [items, setItems] = useState<{ slug: string; title: string; desc: string; duration: string; embed: string | null }[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const [missing, setMissing] = useState<string | null>(null);
   const locale = useLocale();
 
   useEffect(() => {
@@ -54,11 +66,17 @@ function Page() {
             embed: getEmbed(v.video_url),
           })));
         } else {
-          setItems(fallback.map((v) => ({ ...v, embed: null })));
+          setItems(fallback.map((v) => ({
+            slug: v.slug,
+            title: t(v.title, locale),
+            desc: t(v.desc, locale),
+            duration: v.duration,
+            embed: null,
+          })));
         }
         setLoaded(true);
       });
-  }, []);
+  }, [locale]);
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-16 md:py-24">
@@ -76,17 +94,44 @@ function Page() {
           {items.map((v) => (
             <article key={v.slug} className="group">
               <div className="relative aspect-video rounded-2xl gradient-sage overflow-hidden mb-4 flex items-center justify-center">
-                {v.embed ? (
-                  <iframe className="absolute inset-0 w-full h-full" src={v.embed} title={v.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                {playing === v.slug && v.embed ? (
+                  <iframe
+                    className="absolute inset-0 w-full h-full"
+                    src={`${v.embed}?autoplay=1`}
+                    title={v.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
                 ) : (
-                  <div className="w-16 h-16 rounded-full bg-background/90 flex items-center justify-center group-hover:scale-110 transition shadow-xl" aria-label={v.title}>
+                  <button
+                    type="button"
+                    className="w-16 h-16 rounded-full bg-background/90 flex items-center justify-center group-hover:scale-110 transition shadow-xl"
+                    aria-label={locale === "pt" ? `Reproduzir ${v.title}` : `Play ${v.title}`}
+                    onClick={() => {
+                      if (v.embed) {
+                        setMissing(null);
+                        setPlaying(v.slug);
+                        return;
+                      }
+                      setMissing(v.slug);
+                    }}
+                  >
                     <Play size={22} className="text-primary translate-x-0.5" />
-                  </div>
+                  </button>
                 )}
-                {v.duration && <span className="absolute bottom-3 right-3 text-xs bg-foreground/80 text-background px-2 py-1 rounded">{v.duration}</span>}
+                {v.duration && playing !== v.slug ? (
+                  <span className="absolute bottom-3 right-3 text-xs bg-foreground/80 text-background px-2 py-1 rounded">{v.duration}</span>
+                ) : null}
               </div>
-              <h2 className="text-xl mb-2 group-hover:text-primary transition">{v.title}</h2>
+              <h2 className="text-xl mb-2">{v.title}</h2>
               <p className="text-sm text-muted-foreground">{v.desc}</p>
+              {missing === v.slug ? (
+                <p className="mt-2 text-sm text-primary">
+                  {locale === "pt"
+                    ? "Este vídeo ainda não tem um endereço publicado."
+                    : "This video does not have a published address yet."}
+                </p>
+              ) : null}
             </article>
           ))}
         </div>

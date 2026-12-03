@@ -19,7 +19,9 @@ import salao from "../../assets/menu/events-salao.jpg";
 import fmtYoga from "../../assets/menu/fmt-yoga.jpg";
 import fmtSauna from "../../assets/menu/fmt-sauna.jpg";
 import fmtShower from "../../assets/menu/fmt-shower.jpg";
-import { HOUSE_PHONE_TEL } from "../ContactLine";
+import { sessionMessage, whatsappHref } from "../ContactLine";
+import { membershipTiers } from "../../data/content";
+import { formatBrl } from "../../data/money";
 import { useLocale, type SiteLocale } from "../../hooks/use-locale";
 
 type L = Record<SiteLocale, string>;
@@ -45,58 +47,6 @@ function Eyebrow({ children, className = "" }: { children: string; className?: s
   );
 }
 
-const plans: {
-  index: string;
-  kicker: L;
-  name: string;
-  line: L;
-  price: string;
-  items: L[];
-  tone: "light" | "terra" | "ink";
-  badge?: L;
-}[] = [
-  {
-    index: "01",
-    kicker: { pt: "Leve", en: "Light" },
-    name: "Brisa",
-    line: { pt: "Uma pausa que refresca.", en: "A pause that refreshes." },
-    price: "R$590",
-    tone: "light",
-    items: [
-      { pt: "1 hora de bem-estar por dia de funcionamento", en: "1 hour of wellness per open day" },
-      { pt: "4 créditos de Yoga / mês", en: "4 Yoga credits / month" },
-      { pt: "1 Recovery Hour para convidado / mês", en: "1 guest Recovery Hour / month" },
-    ],
-  },
-  {
-    index: "02",
-    kicker: { pt: "Ritmo", en: "Rhythm" },
-    name: "Maré",
-    line: { pt: "O seu ritmo, toda semana.", en: "Your rhythm, every week." },
-    price: "R$990",
-    tone: "terra",
-    items: [
-      { pt: "1 hora de bem-estar por dia de funcionamento", en: "1 hour of wellness per open day" },
-      { pt: "8 créditos de Yoga / mês", en: "8 Yoga credits / month" },
-      { pt: "2 Recovery Hours para convidados / mês", en: "2 guest Recovery Hours / month" },
-    ],
-  },
-  {
-    index: "03",
-    kicker: { pt: "Profundo", en: "Deep" },
-    name: "Oceano",
-    line: { pt: "Mergulhe por inteiro.", en: "Go all the way in." },
-    price: "R$1.490",
-    tone: "ink",
-    badge: { pt: "A casa inteira", en: "The whole house" },
-    items: [
-      { pt: "1 hora de bem-estar por dia de funcionamento", en: "1 hour of wellness per open day" },
-      { pt: "12 créditos de Yoga / mês", en: "12 Yoga credits / month" },
-      { pt: "4 Recovery Hours para convidados / mês", en: "4 guest Recovery Hours / month" },
-      { pt: "1 massagem / mês, 50 min exceto thai", en: "1 massage / month, 50 min except Thai" },
-    ],
-  },
-];
 
 const protocols: {
   n: string;
@@ -205,12 +155,12 @@ const protocols: {
   },
 ];
 
-const techRows: { name: L; em: L; time: L; price: string; desc: L }[] = [
+const techRows: { name: L; em: L; time: L; price: number; desc: L }[] = [
   {
-    name: { pt: "Sauna", en: "Sauna" },
-    em: { pt: "seca", en: "dry" },
+    name: { pt: "Sauna", en: "Dry sauna" },
+    em: { pt: "seca", en: "" },
     time: { pt: "até 15 min", en: "up to 15 min" },
-    price: "R$75",
+    price: 75,
     desc: {
       pt: "Calor seco e intenso. O músculo relaxa em profundidade e a respiração desacelera.",
       en: "Dry, intense heat. Muscle relaxes in depth and the breath slows down.",
@@ -220,54 +170,54 @@ const techRows: { name: L; em: L; time: L; price: string; desc: L }[] = [
     name: { pt: "Imersão", en: "Immersion" },
     em: { pt: "no gelo", en: "in ice" },
     time: { pt: "até 5 min", en: "up to 5 min" },
-    price: "R$75",
+    price: 75,
     desc: {
       pt: "Água gelada. O sangue corre para o centro e o sistema nervoso acorda. Comece com 30 a 60 segundos.",
       en: "Cold water. Blood rushes to the core and the nervous system wakes up. Start with 30 to 60 seconds.",
     },
   },
   {
-    name: { pt: "Botas", en: "Boots" },
-    em: { pt: "pneumáticas", en: "pneumatic" },
+    name: { pt: "Botas", en: "Pneumatic compression boots" },
+    em: { pt: "pneumáticas", en: "" },
     time: { pt: "15 min", en: "15 min" },
-    price: "R$65",
+    price: 65,
     desc: {
       pt: "Compressão em ondas, dos pés para o coração. As pernas saem leves.",
       en: "Wave compression, from the feet toward the heart. The legs leave light.",
     },
   },
   {
-    name: { pt: "Quadris", en: "Hips" },
-    em: { pt: "pneumáticos", en: "pneumatic" },
+    name: { pt: "Terapia de compressão para os quadris", en: "Hip compression therapy" },
+    em: { pt: "", en: "" },
     time: { pt: "15 min", en: "15 min" },
-    price: "R$75",
+    price: 75,
     desc: { pt: "Glúteos, quadris e lombar.", en: "Glutes, hips and lower back." },
   },
   {
-    name: { pt: "Braços", en: "Arms" },
-    em: { pt: "pneumáticos", en: "pneumatic" },
+    name: { pt: "Braços", en: "Pneumatic compression arms" },
+    em: { pt: "pneumáticos", en: "" },
     time: { pt: "15 min", en: "15 min" },
-    price: "R$65",
+    price: 65,
     desc: {
       pt: "Para quem nada, surfa, escala ou digita.",
       en: "For anyone who swims, surfs, climbs or types.",
     },
   },
   {
-    name: { pt: "Ombro", en: "Shoulder" },
-    em: { pt: "pneumático", en: "pneumatic" },
+    name: { pt: "Ombro", en: "Pneumatic shoulder therapy" },
+    em: { pt: "pneumático", en: "" },
     time: { pt: "15 min", en: "15 min" },
-    price: "R$85",
+    price: 85,
     desc: {
       pt: "Calor, frio e compressão em volta da articulação.",
       en: "Heat, cold and compression around the joint.",
     },
   },
   {
-    name: { pt: "Manta", en: "Blanket" },
-    em: { pt: "PEMF", en: "PEMF" },
+    name: { pt: "Manta", en: "PEMF blanket" },
+    em: { pt: "PEMF", en: "" },
     time: { pt: "20 min", en: "20 min" },
-    price: "R$110",
+    price: 110,
     desc: {
       pt: "Pulsos eletromagnéticos com calor infravermelho longo. Quatro níveis, do sono profundo ao foco.",
       en: "Electromagnetic pulses with long-wave infrared heat. Four levels, from deep sleep to focus.",
@@ -277,7 +227,7 @@ const techRows: { name: L; em: L; time: L; price: string; desc: L }[] = [
     name: { pt: "Estimulação do", en: "Stimulation of the" },
     em: { pt: "nervo vago", en: "vagus nerve" },
     time: { pt: "60 min", en: "60 min" },
-    price: "R$230",
+    price: 230,
     desc: {
       pt: "Um clipe suave na orelha. O corpo sai do modo alerta e entra no modo descanso.",
       en: "A gentle clip on the ear. The body leaves alert mode and enters rest.",
@@ -286,10 +236,10 @@ const techRows: { name: L; em: L; time: L; price: string; desc: L }[] = [
 ];
 
 const pemf = [
-  { hz: "3 Hz", name: "Deep Sleep", icon: "moon" },
-  { hz: "7,8 Hz", name: "Recovery & Grounding", icon: "ground" },
-  { hz: "10 Hz", name: "Stress Relief", icon: "sun" },
-  { hz: "23 Hz", name: "Energy & Focus", icon: "dots" },
+  { hz: "3 Hz", name: { pt: "Sono profundo", en: "Deep Sleep" }, icon: "moon" },
+  { hz: "7,8 Hz", name: { pt: "Recuperação e aterramento", en: "Recovery & Grounding" }, icon: "ground" },
+  { hz: "10 Hz", name: { pt: "Alívio do estresse", en: "Stress Relief" }, icon: "sun" },
+  { hz: "23 Hz", name: { pt: "Energia e foco", en: "Energy & Focus" }, icon: "dots" },
 ];
 
 const yogaStyles: L[] = [
@@ -302,16 +252,16 @@ const yogaStyles: L[] = [
 ];
 
 const yogaPrices = [
-  { label: { pt: "Aula avulsa", en: "Single class" }, price: "R$120" },
-  { label: { pt: "5 aulas", en: "5 classes" }, price: "R$450" },
-  { label: { pt: "8 aulas", en: "8 classes" }, price: "R$680" },
-  { label: { pt: "10 aulas", en: "10 classes" }, price: "R$800" },
+  { label: { pt: "Aula avulsa", en: "Single class" }, price: 120 },
+  { label: { pt: "5 aulas", en: "5 classes" }, price: 450 },
+  { label: { pt: "8 aulas", en: "8 classes" }, price: 680 },
+  { label: { pt: "10 aulas", en: "10 classes" }, price: 800 },
 ];
 
-const massages: { name: L; price: string; desc: L }[] = [
+const massages: { name: L; price: number; desc: L }[] = [
   {
     name: { pt: "Drenagem linfática", en: "Lymphatic drainage" },
-    price: "R$450",
+    price: 450,
     desc: {
       pt: "Movimentos leves e ritmados que seguem a linfa. O líquido circula, o inchaço cede, o corpo sai mais leve do que entrou.",
       en: "Light, rhythmic movements that follow the lymph. Fluid circulates, swelling eases, and the body leaves lighter than it arrived.",
@@ -319,7 +269,7 @@ const massages: { name: L; price: string; desc: L }[] = [
   },
   {
     name: { pt: "Massagem relaxante", en: "Relaxing massage" },
-    price: "R$500",
+    price: 500,
     desc: {
       pt: "Pressão confortável, tempo sem pressa. O maxilar solta, os ombros descem. Uma hora longe das demandas do dia.",
       en: "Comfortable pressure, unhurried time. The jaw lets go, the shoulders drop. An hour away from the demands of the day.",
@@ -327,7 +277,7 @@ const massages: { name: L; price: string; desc: L }[] = [
   },
   {
     name: { pt: "Massagem thai", en: "Thai massage" },
-    price: "R$600",
+    price: 600,
     desc: {
       pt: "No tatame, sem óleo. Acupressão, movimento e alongamentos guiados. O corpo ganha amplitude.",
       en: "On the mat, without oil. Acupressure, movement and guided stretches. The body gains range.",
@@ -342,7 +292,7 @@ const eventTiers = [
       pt: "Áreas sociais da Casa. Sem spa ou equipamentos de recovery.",
       en: "The House social areas. No spa or recovery equipment.",
     },
-    price: "R$10.000",
+    price: 10000,
   },
   {
     name: { pt: "Social + Spa", en: "Social + Spa" },
@@ -350,7 +300,7 @@ const eventTiers = [
       pt: "Área social + sauna, imersão no gelo e dois chuveiros infravermelhos.",
       en: "Social area + sauna, cold plunge and two infrared showers.",
     },
-    price: "R$13.500",
+    price: 13500,
   },
   {
     name: { pt: "Social + Recovery Tech", en: "Social + Recovery Tech" },
@@ -358,7 +308,7 @@ const eventTiers = [
       pt: "Área social + estimulação do nervo vago, manta PEMF, compressão pneumática e terapia de ombro.",
       en: "Social area + vagus nerve stimulation, PEMF blanket, pneumatic compression and shoulder therapy.",
     },
-    price: "R$12.500",
+    price: 12500,
   },
   {
     name: { pt: "Full Wellness Experience", en: "Full Wellness Experience" },
@@ -366,15 +316,15 @@ const eventTiers = [
       pt: "Área social + spa + recovery tech, em turnos supervisionados.",
       en: "Social area + spa + recovery tech, in supervised rotations.",
     },
-    price: "R$15.000",
+    price: 15000,
   },
 ];
 
 const formats: { title: L; desc: L }[] = [
   {
-    title: { pt: "Brand wellness days", en: "Brand wellness days" },
+    title: { pt: "Dias de bem-estar de marca", en: "Brand wellness days" },
     desc: {
-      pt: "Ativações de marca, press days e experiências VIP.",
+      pt: "Ativações de marca, dias de imprensa e experiências VIP.",
       en: "Brand activations, press days and VIP experiences.",
     },
   },
@@ -393,7 +343,7 @@ const formats: { title: L; desc: L }[] = [
     },
   },
   {
-    title: { pt: "Creators & comunidade", en: "Creators & community" },
+    title: { pt: "Criadores e comunidade", en: "Creators & community" },
     desc: {
       pt: "Lançamentos, conteúdo, workshops e eventos de conexão.",
       en: "Launches, content, workshops and gatherings built around connection.",
@@ -439,8 +389,36 @@ const gifts: { tone: string; ink: string; mark: string; title: L; label: L }[] =
   },
 ];
 
-function PlanCard({ plan, locale }: { plan: (typeof plans)[number]; locale: SiteLocale }) {
-  const tone =
+function BookLink({
+  locale,
+  service,
+  className = "",
+}: {
+  locale: SiteLocale;
+  service: string;
+  className?: string;
+}) {
+  const label = tx(locale, "Agendar pelo WhatsApp", "Book on WhatsApp");
+  return (
+    <a
+      href={whatsappHref(sessionMessage(locale, service))}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-block text-[12px] underline underline-offset-2 ${className}`}
+    >
+      {label}
+    </a>
+  );
+}
+
+function PlanCard({
+  plan,
+  locale,
+}: {
+  plan: (typeof membershipTiers)[number];
+  locale: SiteLocale;
+}) {
+  const surface =
     plan.tone === "light"
       ? "bg-[#f4eee6] text-[#1c1c1c]"
       : plan.tone === "terra"
@@ -449,10 +427,11 @@ function PlanCard({ plan, locale }: { plan: (typeof plans)[number]; locale: Site
   const mute = plan.tone === "light" ? "text-[#8a7358]" : "text-white/75";
   const wave = plan.tone === "light" ? "text-[#c4a27a]" : "text-white/55";
   const dot = plan.tone === "ink" ? "bg-[#e7c39a]" : plan.tone === "terra" ? "bg-white/80" : "bg-[#b7763e]";
+  const link = plan.tone === "light" ? "text-[#1c1c1c]" : "text-[#f6efe6]";
 
   return (
-    <article className={`relative flex h-full flex-col rounded-[1.35rem] px-6 py-7 ${tone}`}>
-      {plan.badge ? (
+    <article className={`relative flex h-full flex-col rounded-[1.35rem] px-6 py-7 ${surface}`}>
+      {"badge" in plan && plan.badge ? (
         <span className="absolute right-5 top-6 text-[9px] uppercase tracking-[0.18em] text-[#e7c39a]">
           {plan.badge[locale]}
         </span>
@@ -460,12 +439,12 @@ function PlanCard({ plan, locale }: { plan: (typeof plans)[number]; locale: Site
       <p className={`text-[10px] uppercase tracking-[0.2em] ${mute}`}>
         {plan.index} · {plan.kicker[locale]}
       </p>
-      <h3 className="type-mix-light mt-3 text-[2.6rem] leading-none">{plan.name}</h3>
-      <p className={`mt-2 text-[15px] italic ${mute}`}>{plan.line[locale]}</p>
+      <h3 className="type-mix-light mt-3 text-[2.6rem] leading-none">{plan.name[locale]}</h3>
+      <p className={`mt-2 text-[15px] italic ${mute}`}>{plan.headline[locale]}</p>
       <Wave className={`my-5 h-4 w-28 ${wave}`} />
       <p className="type-mix-light text-[2.35rem] leading-none">
-        {plan.price}
-        <span className={`ml-1 text-base italic ${mute}`}>/{locale === "pt" ? "mês" : "mo"}</span>
+        {formatBrl(plan.amount, locale)}
+        <span className={`ml-1 text-base italic ${mute}`}>/{locale === "pt" ? "mês" : "month"}</span>
       </p>
       <ul className="mt-5 space-y-2.5 text-[13.5px] leading-snug">
         {plan.items.map((item) => (
@@ -475,6 +454,7 @@ function PlanCard({ plan, locale }: { plan: (typeof plans)[number]; locale: Site
           </li>
         ))}
       </ul>
+      <BookLink locale={locale} service={plan.name[locale]} className={`mt-5 ${link}`} />
     </article>
   );
 }
@@ -587,9 +567,19 @@ export function MenuDaCasa() {
       <section className="relative flex min-h-[100svh] flex-col items-center overflow-hidden bg-[radial-gradient(120%_80%_at_78%_8%,#c45a28_0%,transparent_52%),radial-gradient(80%_60%_at_15%_100%,#7a140e_0%,transparent_55%),linear-gradient(165deg,#4a0c0a_0%,#8a2414_48%,#c4622d_100%)] px-6 pb-0 pt-36 text-[#f6eadc] md:pt-40">
         <p className="rounded-full bg-[#141414] px-4 py-1.5 text-[12px] tracking-wide text-white">@manahouserio</p>
         <h1 className="type-mix-light mt-10 text-center text-6xl uppercase leading-[0.88] tracking-[0.04em] md:text-8xl">
-          Menu
-          <br />
-          da Casa
+          {locale === "pt" ? (
+            <>
+              Menu
+              <br />
+              da Casa
+            </>
+          ) : (
+            <>
+              Our
+              <br />
+              Services
+            </>
+          )}
         </h1>
         <p className="mt-6 text-center text-[11px] uppercase tracking-[0.34em] text-[#f6eadc]/80">
           {tx(locale, "Um guia das experiências Mana House", "A guide to the Mana House experiences")}
@@ -631,7 +621,7 @@ export function MenuDaCasa() {
             <p className="mt-4 text-[15.5px] leading-relaxed">
               {tx(
                 locale,
-                "Nosso desejo é simples: que, toda vez que você atravessar estas portas, encontre o que veio buscar, e algo que não esperava. Cuidado. Energia. Conexão. E, pouco a pouco, um pouco mais de você.",
+                "Nosso desejo é simples: que, toda vez que você atravessar estas portas, encontre o que veio buscar e algo que não esperava. Cuidado. Energia. Conexão. E, pouco a pouco, um pouco mais de você.",
                 "Our wish is simple: that every time you walk through these doors, you find what you came for, and something you did not expect. Care. Energy. Connection. And, little by little, a little more of yourself.",
               )}
             </p>
@@ -662,7 +652,7 @@ export function MenuDaCasa() {
             {tx(locale, "Como funciona?", "How does it work?")}
           </h2>
           <div className="max-w-md space-y-4 text-[15px] leading-relaxed text-[#f4eee6]/90">
-            <p>{tx(locale, "Cada experiência dura uma hora.", "Each experience lasts one hour.")}</p>
+            <p>{tx(locale, "Cada Recovery Hour dura 60 minutos.", "Each Recovery Hour lasts 60 minutes.")}</p>
             <p>
               {tx(
                 locale,
@@ -678,10 +668,12 @@ export function MenuDaCasa() {
               )}
             </p>
             <p>
+              {tx(locale, "Sem plano? Reserve uma Recovery Hour: ", "No plan? Book a Recovery Hour: ")}
+              {formatBrl(299, locale)}
               {tx(
                 locale,
-                "Sem plano? Reserve uma Recovery Hour: R$299 por uma hora. Toda visita é reservada com antecedência.",
-                "No plan? Book a Recovery Hour: R$299 for one hour. Every visit is reserved in advance.",
+                " por uma hora. Toda visita é reservada com antecedência.",
+                " for one hour. Every visit is reserved in advance.",
               )}
             </p>
           </div>
@@ -705,8 +697,8 @@ export function MenuDaCasa() {
             {tx(locale, "Encontre a sua praia.", "Find your shore.")}
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {plans.map((plan) => (
-              <PlanCard key={plan.name} plan={plan} locale={locale} />
+            {membershipTiers.map((tier) => (
+              <PlanCard key={tier.id} plan={tier} locale={locale} />
             ))}
           </div>
 
@@ -725,7 +717,12 @@ export function MenuDaCasa() {
               </p>
             </div>
             <div className="md:text-right">
-              <p className="type-mix-light text-5xl leading-none md:text-6xl">R$299</p>
+              <p className="type-mix-light text-5xl leading-none md:text-6xl">{formatBrl(299, locale)}</p>
+              <BookLink
+                locale={locale}
+                service="Recovery Hour"
+                className="mt-3 text-[#f6efe6]"
+              />
               <p className="mt-1 text-[14px] italic text-[#e7b089]">
                 {tx(locale, "incluída para membros", "included for members")}
               </p>
@@ -737,8 +734,8 @@ export function MenuDaCasa() {
               <span className="font-medium text-[#1c1c1c]">{tx(locale, "Toda visita é reservada.", "Every visit is reserved.")}</span>{" "}
               {tx(
                 locale,
-                "Uma hora por dia de funcionamento. Créditos de Yoga são pessoais e não acumulam. Dias úteis, 07:00–21:00.",
-                "One hour per open day. Yoga credits are personal and do not roll over. Weekdays, 07:00–21:00.",
+                "Uma hora por dia de funcionamento. Créditos de Yoga são pessoais e não acumulam. Dias úteis, 07:00–21:00. Sábados, 09:00–18:00. Domingos, fechado.",
+                "One hour per open day. Yoga credits are personal and do not roll over. Weekdays, 07:00–21:00. Saturdays, 09:00–18:00. Sundays, closed.",
               )}
             </p>
             <p>
@@ -769,11 +766,9 @@ export function MenuDaCasa() {
             </p>
           </div>
           <p className="mt-4 text-[13.5px]">
-            {tx(
-              locale,
-              "Cada protocolo é uma Recovery Hour: R$299, incluída para membros.",
-              "Each protocol is a Recovery Hour: R$299, included for members.",
-            )}{" "}
+            {tx(locale, "Cada protocolo é uma Recovery Hour: ", "Each protocol is a Recovery Hour: ")}
+            {formatBrl(299, locale)}
+            {tx(locale, ", incluída para membros.", ", included for members.")}{" "}
             <span className="text-white/70">{tx(locale, "Sempre com reserva.", "Always by reservation.")}</span>
           </p>
           {protocols.slice(0, 2).map((item) => (
@@ -826,15 +821,19 @@ export function MenuDaCasa() {
           </div>
           <ul>
             {techRows.map((row) => (
-              <li key={row.em.pt} className="border-b border-white/12 py-4">
+              <li key={row.name.pt} className="border-b border-white/12 py-4">
                 <div className="grid items-baseline gap-1 md:grid-cols-[1fr_8rem_6rem] md:gap-4">
                   <p className="text-2xl text-[#f7f1e8] md:text-[1.7rem]">
-                    {row.name[locale]} <span className="italic text-[#e0a06a]">{row.em[locale]}</span>
+                    {row.name[locale]}
+                    {row.em[locale] ? <span className="italic text-[#e0a06a]"> {row.em[locale]}</span> : null}
                   </p>
                   <p className="text-[13px] text-white/55 md:text-[14px]">{row.time[locale]}</p>
-                  <p className="type-mix-light text-2xl italic md:text-right md:text-[1.7rem]">{row.price}</p>
+                  <p className="type-mix-light text-2xl italic md:text-right md:text-[1.7rem]">{formatBrl(row.price, locale)}</p>
                 </div>
-                <p className="mt-1 max-w-xl text-[13.5px] leading-relaxed text-white/65">{row.desc[locale]}</p>
+                <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
+                  <p className="max-w-xl text-[13.5px] leading-relaxed text-white/65">{row.desc[locale]}</p>
+                  <BookLink locale={locale} service={row.name[locale]} className="text-[#e0a06a]" />
+                </div>
               </li>
             ))}
           </ul>
@@ -851,7 +850,7 @@ export function MenuDaCasa() {
           </p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pemf.map((level, i) => (
-              <li key={level.name} className="flex items-center gap-3">
+              <li key={level.name.en} className="flex items-center gap-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e0a06a] text-[#e0a06a]">
                   <PemfIcon name={level.icon} />
                 </span>
@@ -859,7 +858,7 @@ export function MenuDaCasa() {
                   <span className="block text-[10px] uppercase tracking-[0.16em] text-white/50">
                     {tx(locale, "Nível", "Level")} {i + 1} · {level.hz}
                   </span>
-                  <span className="type-mix-light text-lg leading-tight">{level.name}</span>
+                  <span className="type-mix-light text-lg leading-tight">{level.name[locale]}</span>
                 </span>
               </li>
             ))}
@@ -905,20 +904,23 @@ export function MenuDaCasa() {
           </ul>
           <ul className="mt-8 max-w-xl">
             {yogaPrices.map((row) => (
-              <li key={row.price + row.label.pt} className="flex items-baseline justify-between gap-6 border-b border-white/10 py-2.5">
+              <li key={row.label.pt} className="flex items-baseline justify-between gap-6 border-b border-white/10 py-2.5">
                 <span className="text-lg italic text-[#e0a06a]">{row.label[locale]}</span>
-                <span className="type-mix-light text-2xl">{row.price}</span>
+                <span className="text-right">
+                  <span className="type-mix-light block text-2xl">{formatBrl(row.price, locale)}</span>
+                  <BookLink locale={locale} service={row.label[locale]} className="text-[#e0a06a]" />
+                </span>
               </li>
             ))}
           </ul>
           <p className="mt-6 max-w-xl border-l border-[#e0a06a] pl-4 text-[13px] leading-relaxed text-white/65">
             {tx(
               locale,
-              "Pacotes mensais: use as aulas em qualquer dia do mês; o que não for usado expira. Grade semanal em",
-              "Monthly packs: use the classes on any day of the month; what is not used expires. Weekly schedule at",
+              "Pacotes mensais: use as aulas em qualquer dia do mês; o que não for usado expira. A programação está nesta seção de",
+              "Monthly packs: use the classes on any day of the month; what is not used expires. The weekly schedule is in this",
             )}{" "}
-            <a href="https://www.manahouserio.com" className="underline underline-offset-2">
-              www.manahouserio.com
+            <a href="#yoga" className="underline underline-offset-2">
+              {tx(locale, "yoga", "yoga section")}
             </a>
             .
           </p>
@@ -949,9 +951,12 @@ export function MenuDaCasa() {
           <ul className="mt-6">
             {massages.map((item) => (
               <li key={item.name.pt} className="grid gap-3 border-t border-white/12 py-5 md:grid-cols-[minmax(0,16rem)_1fr] md:gap-10">
-                <p className="text-xl italic text-[#e0a06a] md:text-2xl">
-                  {item.name[locale]} <span className="text-[#f6efe6]/80">· {item.price}</span>
-                </p>
+                <div>
+                  <p className="text-xl italic text-[#e0a06a] md:text-2xl">
+                    {item.name[locale]} <span className="text-[#f6efe6]/80">· {formatBrl(item.price, locale)}</span>
+                  </p>
+                  <BookLink locale={locale} service={item.name[locale]} className="mt-1 text-[#e0a06a]" />
+                </div>
                 <p className="max-w-md text-[14.5px] leading-relaxed text-white/75">{item.desc[locale]}</p>
               </li>
             ))}
@@ -987,7 +992,8 @@ export function MenuDaCasa() {
             </div>
             <div className="md:text-right">
               <p className="text-[12px] italic text-[#e7b089]">{tx(locale, "a partir de", "from")}</p>
-              <p className="type-mix-light text-4xl md:text-5xl">R$10.000</p>
+              <p className="type-mix-light text-4xl md:text-5xl">{formatBrl(10000, locale)}</p>
+              <BookLink locale={locale} service={tx(locale, "evento de fim de semana", "weekend event")} className="mt-2 text-[#f6efe6]" />
             </div>
           </div>
           <p className="mt-8 text-[11px] uppercase tracking-[0.18em] text-[#b7763e]">
@@ -1000,7 +1006,10 @@ export function MenuDaCasa() {
                   <p className="text-lg">{tier.name[locale]}</p>
                   <p className="mt-1 text-[13.5px] text-[#3a3128]">{tier.desc[locale]}</p>
                 </div>
-                <p className="type-mix-light text-2xl md:text-right">{tier.price}</p>
+                <div className="md:text-right">
+                  <p className="type-mix-light text-2xl">{formatBrl(tier.price, locale)}</p>
+                  <BookLink locale={locale} service={tier.name[locale]} className="text-[#1c1c1c]" />
+                </div>
               </li>
             ))}
           </ul>
@@ -1016,8 +1025,8 @@ export function MenuDaCasa() {
             <p>
               {tx(
                 locale,
-                "Valores a partir de, para até 8 horas aos sábados e domingos, de acordo com o escopo e a disponibilidade. Spa e recovery tech são opcionais.",
-                "Prices from, for up to 8 hours on Saturdays and Sundays, according to scope and availability. Spa and recovery tech are optional.",
+                "Os pacotes para eventos de fim de semana começam em R$ 10.000, para até oito horas de duração.",
+                "Weekend event packages start at R$10,000 for up to eight hours.",
               )}
             </p>
           </div>
@@ -1134,14 +1143,14 @@ export function MenuDaCasa() {
       </section>
 
       <a
-        href={`https://wa.me/${HOUSE_PHONE_TEL.replace("+", "")}?text=${encodeURIComponent("Faça o agendamento conosco")}`}
+        href={whatsappHref(sessionMessage(locale))}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={tx(locale, "Faça o agendamento conosco", "Book with us")}
+        aria-label={sessionMessage(locale)}
         className="group fixed bottom-6 right-6 z-40 grid size-[4.5rem] place-items-center rounded-full bg-[#141414] text-[#f6eadc] shadow-lg transition hover:bg-[#2a2420]"
       >
         <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-[#f4eee6] px-4 py-2 text-sm text-[#1c1c1c] opacity-0 shadow-md transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-          {tx(locale, "Faça o agendamento conosco", "Book with us")}
+          {sessionMessage(locale)}
         </span>
         <svg viewBox="0 0 24 24" className="size-8" fill="currentColor" aria-hidden>
           <path d="M20.5 3.5A11 11 0 0 0 2.1 16.8L1 22.5l5.9-1.1A11 11 0 0 0 20.5 3.5Zm-8.5 17a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-3.5.7.7-3.4-.2-.3A9.1 9.1 0 1 1 12 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.3a.5.5 0 0 0 0-.5c0-.1-.6-1.4-.8-1.9s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.5 4 15 15 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z" />
